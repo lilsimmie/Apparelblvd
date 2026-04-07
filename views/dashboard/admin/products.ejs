@@ -1,0 +1,27 @@
+<%- include('../../partials/header', { title: 'All Products' }) %>
+<div class="dashboard">
+  <%- include('../../partials/dashboard-nav') %>
+  <div class="dashboard-content">
+    <h1>All Products</h1>
+    <table>
+      <thead><tr><th>Name</th><th>Vendor</th><th>Price</th><th>Gender</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <% products.forEach(p => { %>
+        <tr>
+          <td><a href="/products/<%= p.slug %>"><%= p.name %></a></td>
+          <td><%= p.vendor ? p.vendor.storeName : '' %></td>
+          <td>$<%= Number(p.price).toFixed(2) %></td>
+          <td><%= p.gender %></td>
+          <td><span class="badge badge-<%= p.published ? 'approved' : 'pending' %>"><%= p.published ? 'Published' : 'Draft' %></span></td>
+          <td>
+            <form method="POST" action="/dashboard/admin/products/<%= p.id %>/delete" style="display:inline" onsubmit="return confirm('Delete this product?')">
+              <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

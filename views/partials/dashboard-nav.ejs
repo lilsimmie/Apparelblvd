@@ -1,0 +1,19 @@
+<div class="dashboard-nav">
+  <% if (user.role === 'BUYER') { %>
+    <a href="/dashboard/buyer/orders">My Orders</a>
+    <a href="/dashboard/buyer/profile">Profile</a>
+  <% } else if (user.role === 'VENDOR') { %>
+    <a href="/dashboard/vendor">Overview</a>
+    <a href="/dashboard/vendor/products">Products</a>
+    <a href="/dashboard/vendor/orders">Orders</a>
+    <a href="/dashboard/vendor/storefront">Storefront</a>
+  <% } else if (user.role === 'ADMIN') { %>
+    <a href="/dashboard/admin">Overview</a>
+    <a href="/dashboard/admin/users">Users</a>
+    <a href="/dashboard/admin/vendors">Vendors</a>
+    <a href="/dashboard/admin/products">Products</a>
+    <a href="/dashboard/admin/orders">Orders</a>
+    <a href="/dashboard/admin/categories">Categories</a>
+    <a href="/dashboard/admin/revenue">Revenue</a>
+  <% } %>
+</div>

@@ -1,0 +1,36 @@
+<%- include('../../partials/header') %>
+<div class="dashboard">
+  <%- include('../../partials/dashboard-nav') %>
+  <div class="dashboard-content">
+    <h1>My Orders</h1>
+    <% if (orders.length === 0) { %>
+      <p class="text-muted">You haven't placed any orders yet.</p>
+      <a href="/products" class="btn btn-primary mt-2">Start Shopping</a>
+    <% } else { %>
+      <% orders.forEach(order => { %>
+        <div class="card mb-2" style="margin-bottom:1rem">
+          <div class="card-body">
+            <div class="flex-between">
+              <div>
+                <strong>Order #<%= order.id.slice(-8) %></strong>
+                <span class="text-muted"> - <%= new Date(order.createdAt).toLocaleDateString() %></span>
+              </div>
+              <div>
+                <span class="badge badge-<%= order.status.toLowerCase() %>"><%= order.status %></span>
+                <strong style="margin-left:1rem">$<%= Number(order.totalAmount).toFixed(2) %></strong>
+              </div>
+            </div>
+            <div class="mt-1">
+              <% order.items.forEach(item => { %>
+                <div style="font-size:.9rem;color:#555">
+                  <%= item.product.name %> (<%= item.variant.size %>/<%= item.variant.color %>) x<%= item.quantity %> - $<%= Number(item.unitPrice).toFixed(2) %>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

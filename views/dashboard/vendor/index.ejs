@@ -1,0 +1,19 @@
+<%- include('../../partials/header') %>
+<div class="dashboard">
+  <%- include('../../partials/dashboard-nav') %>
+  <div class="dashboard-content">
+    <h1>Vendor Dashboard</h1>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value"><%= productCount %></div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value"><%= orderItemCount %></div>
+        <div class="stat-label">Order Items</div>
+      </div>
+    </div>
+    <a href="/dashboard/vendor/products/new" class="btn btn-primary">Add New Product</a>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

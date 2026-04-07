@@ -1,0 +1,72 @@
+<%- include('../partials/header') %>
+<div class="product-detail">
+  <div class="product-images">
+    <% if (product.images && product.images.length > 0) { %>
+      <img src="<%= product.images[0].url %>" alt="<%= product.name %>">
+      <% if (product.images.length > 1) { %>
+        <div class="grid grid-4 mt-1">
+          <% product.images.forEach(img => { %>
+            <img src="<%= img.url %>" alt="<%= img.alt || product.name %>" style="border-radius:4px;cursor:pointer">
+          <% }) %>
+        </div>
+      <% } %>
+    <% } else { %>
+      <div class="no-image" style="aspect-ratio:1;font-size:1.2rem">No image available</div>
+    <% } %>
+  </div>
+  <div class="product-info">
+    <p class="text-muted"><a href="/vendors/<%= product.vendor.slug %>"><%= product.vendor.storeName %></a> &bull; <a href="/categories/<%= product.category.slug %>"><%= product.category.name %></a></p>
+    <h1><%= product.name %></h1>
+    <p class="product-price">
+      $<%= Number(product.price).toFixed(2) %>
+      <% if (product.compareAt) { %>
+        <span class="compare-price" style="font-size:1rem">$<%= Number(product.compareAt).toFixed(2) %></span>
+      <% } %>
+    </p>
+    <p class="product-description"><%= product.description %></p>
+
+    <% if (user && product.variants.length > 0) { %>
+      <form method="POST" action="/cart/add">
+        <div class="form-group">
+          <label>Variant</label>
+          <select name="variantId" required>
+            <% product.variants.forEach(v => { %>
+              <option value="<%= v.id %>" <%= v.stock < 1 ? 'disabled' : '' %>>
+                <%= v.size %> / <%= v.color %> - <%= v.stock > 0 ? 'In Stock (' + v.stock + ')' : 'Out of Stock' %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantity</label>
+          <input type="number" name="quantity" value="1" min="1" max="99" style="width:80px">
+        </div>
+        <button type="submit" class="btn btn-primary">Add to Cart</button>
+      </form>
+    <% } else if (!user) { %>
+      <p class="mt-2"><a href="/login" class="btn btn-primary">Login to Purchase</a></p>
+    <% } else { %>
+      <p class="text-muted mt-2">This product has no variants available.</p>
+    <% } %>
+  </div>
+</div>
+
+<% if (relatedProducts.length > 0) { %>
+  <h2>More from <%= product.vendor.storeName %></h2>
+  <div class="grid grid-4">
+    <% relatedProducts.forEach(rp => { %>
+      <a href="/products/<%= rp.slug %>" class="card product-card">
+        <% if (rp.images && rp.images.length > 0) { %>
+          <img src="<%= rp.images[0].url %>" alt="<%= rp.name %>" class="card-img">
+        <% } else { %>
+          <div class="no-image">No image</div>
+        <% } %>
+        <div class="card-body">
+          <h3><%= rp.name %></h3>
+          <p class="price">$<%= Number(rp.price).toFixed(2) %></p>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

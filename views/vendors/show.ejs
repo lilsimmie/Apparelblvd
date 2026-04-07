@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+<% if (vendor.banner) { %>
+  <img src="<%= vendor.banner %>" alt="<%= vendor.storeName %>" style="width:100%;max-height:250px;object-fit:cover;border-radius:8px;margin-bottom:1.5rem">
+<% } %>
+<div class="flex-between mb-2">
+  <div>
+    <h1><%= vendor.storeName %></h1>
+    <p class="text-muted"><%= vendor.city %>, <%= vendor.state %></p>
+    <% if (vendor.description) { %><p class="mt-1"><%= vendor.description %></p><% } %>
+  </div>
+</div>
+
+<form method="GET" action="/vendors/<%= vendor.slug %>" class="filters">
+  <input type="text" name="q" placeholder="Search this store..." value="<%= query.q || '' %>">
+  <select name="category">
+    <option value="">All Categories</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c.slug %>" <%= query.category === c.slug ? 'selected' : '' %>><%= c.name %></option>
+    <% }) %>
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+</form>
+
+<% if (products.length === 0) { %>
+  <p class="text-muted">No products found.</p>
+<% } else { %>
+  <div class="grid grid-4">
+    <% products.forEach(product => { %>
+      <a href="/products/<%= product.slug %>" class="card product-card">
+        <% if (product.images && product.images.length > 0) { %>
+          <img src="<%= product.images[0].url %>" alt="<%= product.name %>" class="card-img">
+        <% } else { %>
+          <div class="no-image">No image</div>
+        <% } %>
+        <div class="card-body">
+          <h3><%= product.name %></h3>
+          <p class="text-muted"><%= product.category.name %></p>
+          <p class="price">$<%= Number(product.price).toFixed(2) %></p>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

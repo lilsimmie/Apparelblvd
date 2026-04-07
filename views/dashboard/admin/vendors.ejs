@@ -1,0 +1,34 @@
+<%- include('../../partials/header', { title: 'Vendors' }) %>
+<div class="dashboard">
+  <%- include('../../partials/dashboard-nav') %>
+  <div class="dashboard-content">
+    <h1>Vendors</h1>
+    <table>
+      <thead><tr><th>Store</th><th>Owner</th><th>Location</th><th>Products</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <% vendors.forEach(v => { %>
+        <tr>
+          <td><strong><%= v.storeName %></strong></td>
+          <td><%= v.user ? v.user.name : '' %></td>
+          <td><%= v.city %>, <%= v.state %></td>
+          <td><%= v._count ? v._count.products : 0 %></td>
+          <td><span class="badge badge-<%= v.status.toLowerCase() %>"><%= v.status %></span></td>
+          <td>
+            <% if (v.status !== 'APPROVED') { %>
+              <form method="POST" action="/dashboard/admin/vendors/<%= v.id %>/approve" style="display:inline">
+                <button type="submit" class="btn btn-success btn-sm">Approve</button>
+              </form>
+            <% } %>
+            <% if (v.status !== 'SUSPENDED') { %>
+              <form method="POST" action="/dashboard/admin/vendors/<%= v.id %>/suspend" style="display:inline">
+                <button type="submit" class="btn btn-danger btn-sm">Suspend</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

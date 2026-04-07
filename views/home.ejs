@@ -1,0 +1,106 @@
+<%- include('partials/header') %>
+
+<!-- Hero -->
+<div class="hero" style="background:linear-gradient(135deg,#1a1a1a,#333);color:#fff;padding:4rem 1rem;margin:-2rem -1rem 2rem -1rem">
+  <h1 style="color:#fff;font-size:2.8rem">Discover Fashion From<br>Independent Brands</h1>
+  <p style="color:#ccc">Shop local and out-of-town clothing brands — all in one marketplace</p>
+  <a href="/products" class="btn" style="background:#fff;color:#1a1a1a;padding:.8rem 2rem;font-weight:600">Start Shopping</a>
+</div>
+
+<!-- 3 Filter Entry Points -->
+<div class="grid grid-3" style="margin-bottom:2.5rem">
+  <a href="/products" class="card" style="text-align:center;padding:2rem">
+    <div style="font-size:2rem;margin-bottom:.5rem">👕</div>
+    <h3>Shop by Item</h3>
+    <p class="text-muted" style="font-size:.85rem">Shirts, pants, dresses, shoes & more</p>
+  </a>
+  <a href="/vendors?view=map" class="card" style="text-align:center;padding:2rem">
+    <div style="font-size:2rem;margin-bottom:.5rem">📍</div>
+    <h3>Shop by Location</h3>
+    <p class="text-muted" style="font-size:.85rem">Find brands near you or discover new cities</p>
+  </a>
+  <a href="/vendors" class="card" style="text-align:center;padding:2rem">
+    <div style="font-size:2rem;margin-bottom:.5rem">🏪</div>
+    <h3>Shop by Brand</h3>
+    <p class="text-muted" style="font-size:.85rem">Explore independent fashion brands A-Z</p>
+  </a>
+</div>
+
+<!-- Trending Men's -->
+<% if (maleProducts.length > 0) { %>
+<div class="flex-between"><h2>Trending Men's</h2><a href="/products?gender=MALE" style="font-size:.9rem;color:#888">View All →</a></div>
+<div class="grid grid-4">
+  <% maleProducts.forEach(p => { %>
+    <%- include('partials/product-card', { p }) %>
+  <% }) %>
+</div>
+<% } %>
+
+<!-- Trending Women's -->
+<% if (femaleProducts.length > 0) { %>
+<div class="flex-between" style="margin-top:2rem"><h2>Trending Women's</h2><a href="/products?gender=FEMALE" style="font-size:.9rem;color:#888">View All →</a></div>
+<div class="grid grid-4">
+  <% femaleProducts.forEach(p => { %>
+    <%- include('partials/product-card', { p }) %>
+  <% }) %>
+</div>
+<% } %>
+
+<!-- Trending Unisex -->
+<% if (unisexProducts.length > 0) { %>
+<div class="flex-between" style="margin-top:2rem"><h2>Trending Unisex</h2><a href="/products?gender=UNISEX" style="font-size:.9rem;color:#888">View All →</a></div>
+<div class="grid grid-4">
+  <% unisexProducts.forEach(p => { %>
+    <%- include('partials/product-card', { p }) %>
+  <% }) %>
+</div>
+<% } %>
+
+<!-- Top Stores This Week -->
+<% if (topStores.length > 0) { %>
+<h2 style="margin-top:2.5rem">Top Stores This Week</h2>
+<div class="grid grid-3">
+  <% topStores.forEach(v => { %>
+    <a href="/vendors/<%= v.slug %>" class="card vendor-card">
+      <div style="width:60px;height:60px;border-radius:50%;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;margin:0 auto .5rem">
+        <%= v.storeName.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase() %>
+      </div>
+      <h3><%= v.storeName %></h3>
+      <p class="vendor-location"><%= v.city %>, <%= v.state %></p>
+      <p style="font-size:.8rem;color:#28a745;margin-top:.25rem"><%= v._count ? v._count.products : 0 %> products</p>
+    </a>
+  <% }) %>
+</div>
+<% } %>
+
+<!-- Top Selling by State -->
+<% if (stateData.length > 0) { %>
+<h2 style="margin-top:2.5rem">Top Selling by State</h2>
+<% stateData.forEach(sd => { %>
+  <div style="margin-bottom:1.5rem">
+    <div class="flex-between">
+      <h3>📍 <%= sd.state %></h3>
+      <a href="/products?state=<%= encodeURIComponent(sd.state) %>" style="font-size:.85rem;color:#888">See all from <%= sd.state %> →</a>
+    </div>
+    <div class="grid grid-4">
+      <% sd.products.forEach(p => { %>
+        <%- include('partials/product-card', { p }) %>
+      <% }) %>
+    </div>
+  </div>
+<% }) %>
+<% } %>
+
+<!-- Shop by Category -->
+<% if (categories.length > 0) { %>
+<h2 style="margin-top:2.5rem">Shop by Category</h2>
+<div class="grid grid-4">
+  <% categories.forEach(cat => { %>
+    <a href="/categories/<%= cat.slug %>" class="card" style="text-align:center;padding:1.5rem">
+      <h3><%= cat.name %></h3>
+    </a>
+  <% }) %>
+</div>
+<% } %>
+
+<%- include('partials/footer') %>

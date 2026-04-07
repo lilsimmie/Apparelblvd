@@ -1,0 +1,31 @@
+<%- include('../../partials/header') %>
+<div class="dashboard">
+  <%- include('../../partials/dashboard-nav') %>
+  <div class="dashboard-content">
+    <h1>Orders</h1>
+    <% if (orderItems.length === 0) { %>
+      <p class="text-muted">No orders yet.</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr><th>Order</th><th>Customer</th><th>Product</th><th>Variant</th><th>Qty</th><th>Price</th><th>Status</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          <% orderItems.forEach(oi => { %>
+            <tr>
+              <td>#<%= oi.order.id.slice(-8) %></td>
+              <td><%= oi.order.user.name %></td>
+              <td><%= oi.product.name %></td>
+              <td><%= oi.variant.size %>/<%= oi.variant.color %></td>
+              <td><%= oi.quantity %></td>
+              <td>$<%= Number(oi.unitPrice).toFixed(2) %></td>
+              <td><span class="badge badge-<%= oi.order.status.toLowerCase() %>"><%= oi.order.status %></span></td>
+              <td><%= new Date(oi.order.createdAt).toLocaleDateString() %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

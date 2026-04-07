@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+<div class="flex-between mb-2">
+  <h1>Our Vendors</h1>
+  <div>
+    <a href="/vendors?view=list" class="btn btn-sm <%= view === 'list' ? 'btn-primary' : 'btn-secondary' %>">List</a>
+    <a href="/vendors?view=brand" class="btn btn-sm <%= view === 'brand' ? 'btn-primary' : 'btn-secondary' %>">Brand</a>
+  </div>
+</div>
+
+<% if (vendors.length === 0) { %>
+  <p class="text-muted">No vendors found.</p>
+<% } else if (view === 'brand') { %>
+  <div class="grid grid-3">
+    <% vendors.forEach(v => { %>
+      <a href="/vendors/<%= v.slug %>" class="card vendor-card">
+        <% if (v.logo) { %>
+          <img src="<%= v.logo %>" alt="<%= v.storeName %>" style="width:80px;height:80px;border-radius:50%;margin:0 auto;object-fit:cover">
+        <% } %>
+        <div class="card-body">
+          <h3><%= v.storeName %></h3>
+          <p class="vendor-location"><%= v.city %>, <%= v.state %></p>
+          <p class="text-muted"><%= v._count.products %> products</p>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Store</th><th>Location</th><th>Products</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% vendors.forEach(v => { %>
+        <tr>
+          <td><strong><%= v.storeName %></strong></td>
+          <td><%= v.city %>, <%= v.state %></td>
+          <td><%= v._count.products %></td>
+          <td><a href="/vendors/<%= v.slug %>" class="btn btn-sm btn-secondary">Visit Store</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('../partials/footer') %>

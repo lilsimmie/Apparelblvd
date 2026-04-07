@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+<div class="auth-form">
+  <h1>Register</h1>
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+  <form method="POST" action="/register">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" name="name" required>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" required>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" name="password" required minlength="6">
+    </div>
+    <div class="form-group">
+      <label>Confirm Password</label>
+      <input type="password" name="confirmPassword" required>
+    </div>
+    <div class="form-group">
+      <label>Account Type</label>
+      <select name="role" id="roleSelect" onchange="toggleVendorFields()">
+        <option value="BUYER">Buyer</option>
+        <option value="VENDOR">Vendor</option>
+      </select>
+    </div>
+    <div id="vendorFields" style="display:none">
+      <div class="form-group">
+        <label>Store Name</label>
+        <input type="text" name="storeName">
+      </div>
+      <div class="form-group">
+        <label>City</label>
+        <input type="text" name="city">
+      </div>
+      <div class="form-group">
+        <label>State</label>
+        <input type="text" name="state">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary" style="width:100%">Register</button>
+  </form>
+  <p class="text-center mt-2 text-muted">Already have an account? <a href="/login" style="color:#000;font-weight:500">Login</a></p>
+</div>
+<script>
+function toggleVendorFields() {
+  document.getElementById('vendorFields').style.display =
+    document.getElementById('roleSelect').value === 'VENDOR' ? 'block' : 'none';
+}
+</script>
+<%- include('../partials/footer') %>

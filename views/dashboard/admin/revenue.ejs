@@ -1,0 +1,57 @@
+<%- include('../../partials/header', { title: 'Revenue' }) %>
+<div class="dashboard">
+  <%- include('../../partials/dashboard-nav') %>
+  <div class="dashboard-content">
+    <h1>Platform Revenue</h1>
+
+    <div class="stats-grid">
+      <div class="stat-card" style="border-left:4px solid #28a745">
+        <div class="stat-value" style="color:#28a745">$<%= (totalCommission + monthlySubRevenue).toFixed(2) %></div>
+        <div class="stat-label">Total Revenue</div>
+      </div>
+      <div class="stat-card" style="border-left:4px solid #007bff">
+        <div class="stat-value" style="color:#007bff">$<%= totalCommission.toFixed(2) %></div>
+        <div class="stat-label">3% Sale Commissions</div>
+      </div>
+      <div class="stat-card" style="border-left:4px solid #6f42c1">
+        <div class="stat-value" style="color:#6f42c1">$<%= monthlySubRevenue.toFixed(2) %>/mo</div>
+        <div class="stat-label"><%= approvedVendors %> Approved Vendors &times; $50/mo</div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:2rem">Commission by Order</h2>
+    <table>
+      <thead>
+        <tr><th>Order ID</th><th>Customer</th><th>Order Total</th><th>Platform Fee (3%)</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+        <% orders.forEach(o => { %>
+        <tr>
+          <td style="font-family:monospace;font-size:.8rem"><%= o.id.substring(0,8) %>...</td>
+          <td><%= o.user ? o.user.name : '' %></td>
+          <td>$<%= Number(o.totalAmount).toFixed(2) %></td>
+          <td style="color:#28a745;font-weight:600">$<%= Number(o.platformFee || 0).toFixed(2) %></td>
+          <td><%= new Date(o.createdAt).toLocaleDateString() %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <h2 style="margin-top:2rem">Vendor Monthly Fees ($50/vendor)</h2>
+    <table>
+      <thead>
+        <tr><th>Store Name</th><th>Status</th><th>Monthly Fee</th></tr>
+      </thead>
+      <tbody>
+        <% vendors.forEach(v => { %>
+        <tr>
+          <td><strong><%= v.storeName %></strong></td>
+          <td><span class="badge badge-<%= v.status.toLowerCase() %>"><%= v.status %></span></td>
+          <td style="color:#6f42c1;font-weight:600">$50.00</td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

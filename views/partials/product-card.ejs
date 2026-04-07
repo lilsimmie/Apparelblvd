@@ -1,0 +1,20 @@
+<a href="/products/<%= p.slug %>" class="card product-card">
+  <% if (p.images && p.images[0]) { %>
+    <img src="<%= p.images[0].url %>" alt="<%= p.name %>" class="card-img">
+  <% } else { %>
+    <div class="no-image">No Image</div>
+  <% } %>
+  <div class="card-body">
+    <span class="badge" style="margin-bottom:.4rem"><%= p.gender === 'MALE' ? "Men's" : p.gender === 'FEMALE' ? "Women's" : "Unisex" %></span>
+    <p class="vendor-name"><%= p.vendor.storeName %> &middot; <%= p.vendor.city %>, <%= p.vendor.state %></p>
+    <h3><%= p.name %></h3>
+    <div>
+      <% if (p.compareAt) { %>
+        <span class="price" style="color:#dc3545">$<%= Number(p.price).toFixed(2) %></span>
+        <span class="compare-price">$<%= Number(p.compareAt).toFixed(2) %></span>
+      <% } else { %>
+        <span class="price">$<%= Number(p.price).toFixed(2) %></span>
+      <% } %>
+    </div>
+  </div>
+</a>

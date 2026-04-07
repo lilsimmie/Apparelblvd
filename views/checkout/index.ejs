@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+<h1>Checkout</h1>
+<% if (error) { %>
+  <div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<% let total = 0; %>
+<% cartItems.forEach(item => { total += (Number(item.variant.product.price) + Number(item.variant.priceAdj)) * item.quantity; }) %>
+
+<div class="checkout-grid">
+  <div>
+    <h2>Shipping Information</h2>
+    <form method="POST" action="/checkout">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="shippingName" required value="<%= user.name %>">
+      </div>
+      <div class="form-group">
+        <label>Address</label>
+        <input type="text" name="shippingAddress" required>
+      </div>
+      <div class="form-group">
+        <label>City</label>
+        <input type="text" name="shippingCity" required>
+      </div>
+      <div class="form-group">
+        <label>State</label>
+        <input type="text" name="shippingState" required>
+      </div>
+      <div class="form-group">
+        <label>ZIP Code</label>
+        <input type="text" name="shippingZip" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Place Order - $<%= total.toFixed(2) %></button>
+    </form>
+  </div>
+  <div>
+    <h2>Order Summary</h2>
+    <% cartItems.forEach(item => { %>
+      <% const price = Number(item.variant.product.price) + Number(item.variant.priceAdj); %>
+      <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #eee;font-size:.9rem">
+        <div>
+          <strong><%= item.variant.product.name %></strong><br>
+          <span class="text-muted"><%= item.variant.size %>/<%= item.variant.color %> x<%= item.quantity %></span>
+        </div>
+        <div>$<%= (price * item.quantity).toFixed(2) %></div>
+      </div>
+    <% }) %>
+    <div style="display:flex;justify-content:space-between;padding:1rem 0;font-weight:700;font-size:1.1rem">
+      <span>Total</span>
+      <span>$<%= total.toFixed(2) %></span>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

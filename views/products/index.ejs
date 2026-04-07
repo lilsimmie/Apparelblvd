@@ -1,0 +1,74 @@
+<%- include('../partials/header') %>
+<h1>Shop All Products</h1>
+
+<form method="GET" action="/products" class="filters">
+  <input type="text" name="q" placeholder="Search..." value="<%= query.q || '' %>">
+  <select name="category">
+    <option value="">All Categories</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c.slug %>" <%= query.category === c.slug ? 'selected' : '' %>><%= c.name %></option>
+    <% }) %>
+  </select>
+  <select name="gender">
+    <option value="">All Genders</option>
+    <option value="MALE" <%= query.gender === 'MALE' ? 'selected' : '' %>>Men</option>
+    <option value="FEMALE" <%= query.gender === 'FEMALE' ? 'selected' : '' %>>Women</option>
+    <option value="UNISEX" <%= query.gender === 'UNISEX' ? 'selected' : '' %>>Unisex</option>
+  </select>
+  <select name="vendor">
+    <option value="">All Vendors</option>
+    <% vendors.forEach(v => { %>
+      <option value="<%= v.slug %>" <%= query.vendor === v.slug ? 'selected' : '' %>><%= v.storeName %></option>
+    <% }) %>
+  </select>
+  <select name="state">
+    <option value="">All States</option>
+    <% states.forEach(s => { %>
+      <option value="<%= s %>" <%= query.state === s ? 'selected' : '' %>><%= s %></option>
+    <% }) %>
+  </select>
+  <select name="sort">
+    <option value="">Newest</option>
+    <option value="price_asc" <%= query.sort === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+    <option value="price_desc" <%= query.sort === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
+    <option value="name" <%= query.sort === 'name' ? 'selected' : '' %>>Name</option>
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+  <a href="/products" class="btn btn-secondary btn-sm">Clear</a>
+</form>
+
+<% if (products.length === 0) { %>
+  <p class="text-muted">No products found.</p>
+<% } else { %>
+  <div class="grid grid-4">
+    <% products.forEach(product => { %>
+      <a href="/products/<%= product.slug %>" class="card product-card">
+        <% if (product.images && product.images.length > 0) { %>
+          <img src="<%= product.images[0].url %>" alt="<%= product.name %>" class="card-img">
+        <% } else { %>
+          <div class="no-image">No image</div>
+        <% } %>
+        <div class="card-body">
+          <h3><%= product.name %></h3>
+          <p class="vendor-name"><%= product.vendor.storeName %></p>
+          <p>
+            <span class="price">$<%= Number(product.price).toFixed(2) %></span>
+            <% if (product.compareAt) { %>
+              <span class="compare-price">$<%= Number(product.compareAt).toFixed(2) %></span>
+            <% } %>
+          </p>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+
+  <% if (totalPages > 1) { %>
+    <div class="pagination">
+      <% for (let i = 1; i <= totalPages; i++) { %>
+        <% const params = new URLSearchParams(query); params.set('page', i); %>
+        <a href="/products?<%= params.toString() %>" class="<%= i === currentPage ? 'active' : '' %>"><%= i %></a>
+      <% } %>
+    </div>
+  <% } %>
+<% } %>
+<%- include('../partials/footer') %>

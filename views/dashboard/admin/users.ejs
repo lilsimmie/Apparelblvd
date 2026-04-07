@@ -1,0 +1,21 @@
+<%- include('../../partials/header', { title: 'Users' }) %>
+<div class="dashboard">
+  <%- include('../../partials/dashboard-nav') %>
+  <div class="dashboard-content">
+    <h1>Users</h1>
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
+      <tbody>
+        <% users.forEach(u => { %>
+        <tr>
+          <td><%= u.name %></td>
+          <td><%= u.email %></td>
+          <td><span class="badge badge-<%= u.role === 'ADMIN' ? 'shipped' : u.role === 'VENDOR' ? 'approved' : 'pending' %>"><%= u.role %></span></td>
+          <td><%= new Date(u.createdAt).toLocaleDateString() %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../../partials/footer') %>

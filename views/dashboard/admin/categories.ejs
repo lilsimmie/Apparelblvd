@@ -1,0 +1,20 @@
+<%- include('../../partials/header', { title: 'Categories' }) %>
+<div class="dashboard">
+  <%- include('../../partials/dashboard-nav') %>
+  <div class="dashboard-content">
+    <h1>Categories</h1>
+    <table>
+      <thead><tr><th>Name</th><th>Slug</th><th>Products</th></tr></thead>
+      <tbody>
+        <% categories.forEach(c => { %>
+        <tr>
+          <td><strong><%= c.name %></strong></td>
+          <td><%= c.slug %></td>
+          <td><%= c._count ? c._count.products : 0 %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../../partials/footer') %>
